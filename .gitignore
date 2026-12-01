@@ -1,0 +1,20 @@
+# Скомпилированные объектные файлы и библиотеки
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+
+# Исполняемые файлы
+*.exe
+*.out
+*.app
+
+# Папки сборки (CMake, Visual Studio и др.)
+build/
+cmake-build-*/
+Debug/
+Release/
+x64/

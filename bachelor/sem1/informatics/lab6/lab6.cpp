@@ -1,7 +1,7 @@
+#include <iostream>
+#include <cstring>
 
-#include <stdio.h>
-#include <string.h>
-#include <locale.h>
+using namespace std;
 
 #define MAX_LEN 256
 #define HEIGHT 9
@@ -22,32 +22,30 @@ void printBySineWave(const char* str) {
         screen[r][len] = '\0';
     }
 
-    int wave[] = {4, 2, 1, 0, 1, 2, 4, 6, 7, 8, 7, 6};
-    int period = 12;
+    const int wave[] = {4, 2, 1, 0, 1, 2, 4, 6, 7, 8, 7, 6};
+    const int period = sizeof(wave) / sizeof(wave[0]);
+
 
     for (int i = 0; i < len; i++) {
         int row = wave[i % period];
         screen[row][i] = str[i];
     }
 
-    printf("\nТекст по синусоиде:\n\n");
+    cout << "\nResult:\n\n";
     for (int r = 0; r < HEIGHT; r++) {
-        printf("%s\n", screen[r]);
+        cout << screen[r] << '\n';
     }
 }
 
 int main() {
-    setlocale(LC_ALL, "Russian");
-
     char s[MAX_LEN];
 
-    printf("Введите предложение (до 255 символов, в конце точка):\n");
-    fgets(s, MAX_LEN, stdin);
-    s[strcspn(s, "\n")] = '\0';
+    cout << "Enter sentence (end with a dot):\n";
+    cin.getline(s, MAX_LEN);
 
     int len = strlen(s);
     if (len == 0 || s[len - 1] != '.') {
-        printf("Ошибка: строка должна быть непустой и заканчиваться точкой!\n");
+        cout << "Error: string must not be empty and must end with a dot!\n";
         return 1;
     }
 
