@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cstring>
 
 using namespace std;
 
@@ -389,6 +390,100 @@ void duplicateD(DNode* head, DNode*& tail) {
     }
 }
 
+struct StrDNode {
+    char* key;
+    StrDNode* prev;
+    StrDNode* next;
+};
+
+StrDNode* createStrDNode(const char* str) {
+    StrDNode* node = new StrDNode;
+    node->key = new char[strlen(str) + 1];
+    strcpy(node->key, str);
+    node->prev = nullptr;
+    node->next = nullptr;
+    return node;
+}
+
+void printStrDList(StrDNode* head, const string& msg) {
+    cout << msg << ": ";
+    if (head == nullptr) {
+        cout << "[Список пуст]\n";
+        return;
+    }
+
+    StrDNode* curr = head;
+    while (curr != nullptr) {
+        cout << "\"" << curr->key << "\"";
+        if (curr->next != nullptr) cout << " <-> ";
+        curr = curr->next;
+    }
+    cout << "\n";
+}
+
+void clearStrDList(StrDNode*& head, StrDNode*& tail) {
+    while (head != nullptr) {
+        StrDNode* temp = head;
+        head = head->next;
+        delete[] temp->key;
+        delete temp;
+    }
+    tail = nullptr;
+}
+
+// Формирование списка
+void pushBackStrD(StrDNode*& head, StrDNode*& tail, const char* str) {
+    StrDNode* newNode = createStrDNode(str);
+    if (tail == nullptr) {
+        head = tail = newNode;
+        return;
+    }
+    tail->next = newNode;
+    newNode->prev = tail;
+    tail = newNode;
+}
+
+// Удаление элемента с заданным ключом
+void removeByKeyStrD(StrDNode*& head, StrDNode*& tail, const char* targetKey) {
+    StrDNode* curr = head;
+    while (curr != nullptr) {
+        if (strcmp(curr->key, targetKey) == 0) {
+            if (curr->prev != nullptr) curr->prev->next = curr->next;
+            else head = curr->next;
+
+            if (curr->next != nullptr) curr->next->prev = curr->prev;
+            else tail = curr->prev;
+
+            delete[] curr->key;
+            delete curr;
+            return;
+        }
+        curr = curr->next;
+    }
+}
+
+// Добавить K элементов перед элементом с заданным номером
+void insertKBeforeIndexStrD(StrDNode*& head, StrDNode*& tail, int index, int k, const char* items[]) {
+    if (head == nullptr || index < 0 || k <= 0) return;
+
+    StrDNode* target = head;
+    for (int i = 0; i < index && target != nullptr; ++i) {
+        target = target->next;
+    }
+
+    if (target == nullptr) return;
+
+    for (int i = 0; i < k; ++i) {
+        StrDNode* newNode = createStrDNode(items[i]);
+        newNode->next = target;
+        newNode->prev = target->prev;
+
+        if (target->prev != nullptr) target->prev->next = newNode;
+        else head = newNode;
+
+        target->prev = newNode;
+    }
+}
 
 int main() {
     setlocale(LC_ALL, "ru");
@@ -455,6 +550,25 @@ int main() {
     printDList(dHead, "7. После удвоения списка");
 
     clearDList(dHead, dTail);
+
+    cout << "\n========== 3. ДВУНАПРАВЛЕННЫЙ СПИСОК (вариант 25) ==========\n";
+    StrDNode* strHead = nullptr;
+    StrDNode* strTail = nullptr;
+
+    pushBackStrD(strHead, strTail, "Alpha");
+    pushBackStrD(strHead, strTail, "Beta");
+    pushBackStrD(strHead, strTail, "Gamma");
+    pushBackStrD(strHead, strTail, "Delta");
+    printStrDList(strHead, "1. Сформированный список");
+
+    removeByKeyStrD(strHead, strTail, "Beta");
+    printStrDList(strHead, "2. После удаления элемента с ключом \"Beta\"");
+
+    const char* newItems[] = { "One", "Two" };
+    insertKBeforeIndexStrD(strHead, strTail, 1, 2, newItems);
+    printStrDList(strHead, "3. После добавления 2 элементов перед индексом 1 (\"Gamma\")");
+
+    clearStrDList(strHead, strTail);
 
     return 0;
 }
