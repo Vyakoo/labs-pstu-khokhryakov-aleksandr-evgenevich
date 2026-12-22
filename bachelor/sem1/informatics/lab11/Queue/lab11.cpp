@@ -188,6 +188,7 @@ void insertKAtQ(Queue& q, int index, int k, int startVal) {
 
 // Сортировка методом вставки по возрастанию
 void insertionSortQ(Queue& q) {
+    cout << "-------------Сортировка по шагам--------------------" << endl;
     Queue sorted;
 
     while (!isEmpty(q)) {
@@ -210,10 +211,21 @@ void insertionSortQ(Queue& q) {
         }
 
         sorted = temp;
+
+        // Вывод очереди sorted на текущем шаге
+        Queue printQ;
+        while (!isEmpty(sorted)) {
+            int val = dequeue(sorted);
+            cout << val << " ";
+            enqueue(printQ, val);
+        }
+        cout << "\n";
+        sorted = printQ;
     }
 
     q = sorted;
 }
+
 
 // Удвоение элементов очереди
 void duplicateQ(Queue& q) {

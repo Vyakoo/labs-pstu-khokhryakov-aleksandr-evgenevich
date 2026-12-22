@@ -158,6 +158,7 @@ void insertKAtS(SNode*& head, int index, int k, int startVal) {
 
 // Сортировка вставками по возрастанию
 void insertionSortS(SNode*& head) {
+    cout << "----------Сортировка по этапам----------" << endl;
     SNode* sorted = nullptr;
     SNode* curr = head;
 
@@ -175,10 +176,16 @@ void insertionSortS(SNode*& head) {
             curr->next = temp->next;
             temp->next = curr;
         }
+
+        // Вывод отсортированной части на текущем шаге
+        for (SNode* t = sorted; t != nullptr; t = t->next) cout << t->data << " ";
+        cout << "\n";
+
         curr = nextNode;
     }
     head = sorted;
 }
+
 
 // Удвоение списка (дублирование эл.)
 void duplicateS(SNode* head) {
@@ -353,8 +360,9 @@ void insertKAtD(DNode*& head, DNode*& tail, int index, int k, int startVal) {
     }
 }
 
-// Сортировка вставками по возрастанию
+
 void insertionSortD(DNode* head) {
+    cout << "----------Сортировка по этапам----------" << endl;
     if (head == nullptr || head->next == nullptr) return;
 
     DNode* curr = head->next;
@@ -370,9 +378,14 @@ void insertionSortD(DNode* head) {
         if (scan == nullptr) head->data = key;
         else scan->next->data = key;
 
+        // Вывод текущего состояния списка
+        for (DNode* t = head; t != nullptr; t = t->next) cout << t->data << " ";
+        cout << "\n";
+
         curr = curr->next;
     }
 }
+
 
 // Удвоение списка (дублирование эл.)
 void duplicateD(DNode* head, DNode*& tail) {

@@ -182,6 +182,7 @@ void insertKAtStack(StackNode*& top, int index, int k, int startVal) {
 
 // Сортировка методом вставки по возрастанию 
 void insertionSortStack(StackNode*& top) {
+    cout << "--------------------------Сортировка по шагам----------------------------" << endl;
     StackNode* sorted = nullptr;
 
     while (!isEmpty(top)) {
@@ -194,10 +195,15 @@ void insertionSortStack(StackNode*& top) {
         }
 
         push(sorted, curr);
+
+        // Вывод стека sorted на текущем шаге
+        for (StackNode* t = sorted; t != nullptr; t = t->next) cout << t->data << " ";
+        cout << "\n";
     }
 
     top = sorted;
 }
+
 
 // Удвоение элементов стека
 void duplicateStack(StackNode*& top) {
